@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>S-Box Multi-Mode Builder — Konstruksi &amp; Evaluasi Kriptografi</title>
+    <meta name="description"
+        content="Aplikasi web untuk konstruksi dan evaluasi S-box 4-bit, 8-bit, dan custom N-bit. Menghitung NL, SAC, BIC-NL, BIC-SAC, LAP, dan DAP secara interaktif.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated background orbs -->
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- ═══════════════════════════ HEADER ═══════════════════════════ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="header-logo" aria-hidden="true">⬡</div>
+                <div>
+                    <h1 id="header-title">S-Box Multi-Mode Builder</h1>
+                    <p class="header-sub" id="header-sub">
+                        Model: S(x) = A<sub>out</sub>( GF<sup>−1</sup>( A<sub>in</sub>(x) ) )
+                        &nbsp;·&nbsp; Polinomial: x<sup>8</sup>+x<sup>4</sup>+x<sup>3</sup>+x+1
+                    </p>
+                </div>
+                <div class="header-badge">
+                    <span class="pill" id="pill-gf">GF(2⁸)</span>
+                    <span class="pill" id="pill-size">256 elemen</span>
+                    <span class="pill">6 parameter</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════ PYODIDE LOADING BANNER ════════════════ -->
+    <div id="pyodide-banner" class="pyodide-banner" role="status" aria-live="polite">
+        <div class="pyodide-inner">
+            <span class="pyodide-spinner" aria-hidden="true"></span>
+            <span id="pyodide-msg">Memuat Python (Pyodide)...</span>
+            <div class="pyodide-bar-wrap">
+                <div class="pyodide-bar" id="pyodide-bar"></div>
+            </div>
+            <span id="pyodide-pct" class="pyodide-pct">0%</span>
+        </div>
+    </div>
+
+    <!-- ══════════════ CIPHER MODE SELECTOR ═══════════════ -->
+    <div class="cipher-selector-wrap">
+        <div class="cipher-selector container"
+             role="group" aria-label="Pilih jenis S-box">
+
+            <button class="cipher-btn" id="cipher-4bit"
+                    onclick="switchCipherMode('4bit')">
+                <span class="cipher-icon">&#9671;</span>
+                <div class="cipher-info">
+                    <span class="cipher-name">4-bit Lightweight</span>
+                    <span class="cipher-desc">GF(2⁴) &middot; 16 nilai</span>
+                </div>
+            </button>
+
+            <button class="cipher-btn active" id="cipher-8bit"
+                    onclick="switchCipherMode('8bit')">
+                <span class="cipher-icon">&#11041;</span>
+                <div class="cipher-info">
+                    <span class="cipher-name">8-bit AES-style</span>
+                    <span class="cipher-desc">GF(2⁸) &middot; 256 nilai</span>
+                </div>
+            </button>
+
+            <button class="cipher-btn" id="cipher-custom"
+                    onclick="switchCipherMode('custom')">
+                <span class="cipher-icon">&#9672;</span>
+                <div class="cipher-info">
+                    <span class="cipher-name">Custom N-bit</span>
+                    <span class="cipher-desc">N bebas &middot; 2^N nilai</span>
+                </div>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════ MAIN ════════════════════════════ -->
+    <main class="container">
+
+        <!-- MODE TABS -->
+        <div class="tabs" role="tablist">
+            <button class="tab active" id="tab-auto" role="tab"
+                    aria-selected="true" aria-controls="panel-auto"
+                    onclick="switchMode('auto')">
+                <span class="tab-icon" aria-hidden="true">⚙</span>
+                Konstruksi Otomatis
+            </button>
+            <button class="tab" id="tab-manual" role="tab"
+                    aria-selected="false" aria-controls="panel-manual"
+                    onclick="switchMode('manual')">
+                <span class="tab-icon" aria-hidden="true">✎</span>
+                Input Manual
+            </button>
+        </div>
+
+        <!-- ─────────────────── PANEL: OTOMATIS ─────────────────── -->
+        <div id="panel-auto" class="mode-panel" role="tabpanel"
+             aria-labelledby="tab-auto">
+            <div class="card">
+                <div class="card-hdr">
+                    <span class="card-icon" aria-hidden="true">🔧</span>
+                    Pengaturan Konstruksi Otomatis
+                </div>
+
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label for="input-iterations">Jumlah Kandidat (Iterasi)</label>
+                        <input type="number" id="input-iterations"
+                               value="300" min="1" max="10000"
+                               placeholder="Contoh: 300">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-seed">Seed Eksperimen</label>
+                        <input type="number" id="input-seed"
+                               value="20260518"
+                               placeholder="Contoh: 20260518">
+                    </div>
+                </div>
+
+                <p style="font-size:0.8rem;color:var(--txt3);margin-bottom:16px;font-family:var(--mono)">
+                    Fungsi skor: Score = SAC_deviation + BIC-SAC_deviation &nbsp;(skor kecil = lebih baik)
+                </p>
+
+                <button class="btn-primary" id="btn-generate" onclick="runAutoMode()">
+                    <span class="btn-icon" aria-hidden="true">⚡</span>
+                    Generate S-Box Terbaik
+                </button>
+
+                <!-- Progress -->
+                <div id="progress-container" class="progress-container hidden"
+                     aria-live="polite" aria-label="Status komputasi">
+                    <div class="progress-info">
+                        <span id="progress-text">Memproses...</span>
+                        <span id="progress-pct" class="progress-pct">0%</span>
+                    </div>
+                    <div class="progress-bar" role="progressbar"
+                         aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div id="progress-meta" class="progress-meta"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─────────────────── PANEL: MANUAL ──────────────────── -->
+        <div id="panel-manual" class="mode-panel hidden" role="tabpanel"
+             aria-labelledby="tab-manual">
+            <div class="card">
+                <div class="card-hdr">
+                    <span class="card-icon" aria-hidden="true">📝</span>
+                    Input S-Box Manual
+                </div>
+
+                <p class="hint-text" id="manual-hint">
+                    Masukkan tepat <strong id="hint-count">256 nilai</strong> S-box
+                    dalam format desimal atau heksadesimal, dipisah spasi atau koma.
+                </p>
+
+                <!-- Custom N input (hanya tampil di mode custom) -->
+                <div id="custom-n-row" class="custom-n-row hidden">
+                    <div class="form-group" style="max-width:200px">
+                        <label for="custom-n">Ukuran Bit (N)</label>
+                        <input type="number" id="custom-n" value="6"
+                               min="3" max="12" placeholder="3 s/d 12">
+                    </div>
+                    <p class="custom-n-hint">SIZE = 2^N nilai &nbsp;·&nbsp;
+                        <span id="custom-n-size">64 nilai</span>
+                    </p>
+                </div>
+
+                <div class="example-row" id="example-row">
+                    <span class="ex-label">Desimal</span>
+                    <code class="ex-code" id="ex-decimal">99, 124, 119, 123, 242, ...</code>
+                    <span class="ex-label">Hex</span>
+                    <code class="ex-code" id="ex-hex">63 7C 77 7B F2 ...</code>
+                </div>
+
+                <textarea id="sbox-input"
+                    placeholder="Tempel 256 nilai S-box di sini...&#10;Format desimal: 99, 124, 119, 123, ...&#10;Format hex:     63 7C 77 7B F2 ..."></textarea>
+
+                <div class="btn-row">
+                    <button class="btn-primary" id="btn-eval" onclick="runManualMode()">
+                        <span aria-hidden="true">🔍</span> Evaluasi S-Box
+                    </button>
+                    <button class="btn-secondary" onclick="loadAesSbox()"
+                            title="Load AES S-Box standar sebagai contoh">
+                        📥 Load AES S-Box
+                    </button>
+                    <button class="btn-secondary" onclick="clearManual()">
+                        🗑 Bersihkan
+                    </button>
+                </div>
+
+                <div id="manual-error" class="error-box hidden" role="alert"></div>
+            </div>
+        </div>
+
+
+        <!-- ═══════════════════ RESULTS SECTION ══════════════════ -->
+        <section id="results-section" class="hidden" aria-label="Hasil Evaluasi">
+
+            <!-- META BAR (diisi dinamis oleh app.js) -->
+
+            <!-- ── S-BOX HEX TABLE ─────────────────────────────── -->
+            <div class="card" style="margin-bottom:24px">
+                <div class="card-hdr">
+                    <span class="card-icon" aria-hidden="true">🔢</span>
+                    Tabel S-Box — Format Heksadesimal
+                    (<span id="sbox-dim-label">16×16</span>)
+                    <div style="margin-left:auto;display:flex;gap:8px">
+                        <button class="btn-ghost" id="btn-copy" onclick="copySbox()"
+                                title="Salin S-box ke clipboard">⧉ Copy Hex</button>
+                        <button class="btn-ghost" onclick="exportResults()"
+                                title="Unduh hasil evaluasi sebagai JSON">↓ Export JSON</button>
+                    </div>
+                </div>
+                <div class="sbox-table-wrap">
+                    <table id="sbox-table" aria-label="Tabel S-box heksadesimal">
+                        <thead></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ── BASIC CHECKS ────────────────────────────────── -->
+            <div class="checks-grid" id="basic-checks" aria-label="Pemeriksaan dasar"></div>
+
+            <!-- ── PARAMETER CARDS ────────────────────────────── -->
+            <h2 class="section-title">
+                <span aria-hidden="true">📊</span> Evaluasi 6 Parameter Kriptografi
+            </h2>
+            <div class="param-grid" id="param-cards" aria-label="Hasil evaluasi parameter"></div>
+
+            <!-- ── MATRIX HEATMAPS ────────────────────────────── -->
+            <h2 class="section-title">
+                <span aria-hidden="true">🗺</span> Visualisasi Matriks
+            </h2>
+            <div id="matrix-section" aria-label="Matriks heatmap"></div>
+
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════════════ FOOTER ══════════════════════════ -->
+    <footer class="footer">
+        S-Box Multi-Mode Builder — NL &middot; SAC &middot; BIC-NL &middot; BIC-SAC &middot; LAP &middot; DAP
+    </footer>
+
+    <!-- Scripts: engine terlebih dahulu, lalu app -->
+    <script src="js/engine.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
