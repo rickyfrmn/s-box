@@ -1,36 +1,36 @@
 /* ============================================================
    style.css — S-Box GF(2^8) Builder
-   Dark premium theme dengan glassmorphism & micro-animations
+   Clean premium light theme
    ============================================================ */
 
 /* ────────────────────────── RESET & BASE ──────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-    --bg:         #080c14;
-    --bg2:        #0d1320;
-    --surface:    rgba(255,255,255,0.04);
-    --border:     rgba(255,255,255,0.08);
-    --border-hi:  rgba(139,92,246,0.4);
+    --bg:         #ffffff;
+    --bg2:        #f8fafc;
+    --surface:    rgba(0,0,0,0.03);
+    --border:     rgba(0,0,0,0.1);
+    --border-hi:  rgba(139,92,246,0.3);
 
-    --purple:     #8b5cf6;
-    --purple-dim: #5b21b6;
-    --cyan:       #06b6d4;
-    --amber:      #f59e0b;
-    --green:      #22c55e;
-    --red:        #ef4444;
+    --purple:     #7c3aed;
+    --purple-dim: #6d28d9;
+    --cyan:       #0891b2;
+    --amber:      #d97706;
+    --green:      #16a34a;
+    --red:        #dc2626;
 
-    --txt:        #f1f5f9;
-    --txt2:       #94a3b8;
-    --txt3:       #475569;
+    --txt:        #1e293b;
+    --txt2:       #64748b;
+    --txt3:       #94a3b8;
 
     --mono:       'JetBrains Mono', 'Fira Code', monospace;
     --sans:       'Inter', system-ui, sans-serif;
 
     --radius:     12px;
     --radius-sm:  8px;
-    --shadow:     0 4px 24px rgba(0,0,0,0.4);
-    --shadow-lg:  0 8px 48px rgba(0,0,0,0.6);
+    --shadow:     0 4px 24px rgba(0,0,0,0.05);
+    --shadow-lg:  0 8px 48px rgba(0,0,0,0.08);
 }
 
 html { scroll-behavior: smooth; }
@@ -56,28 +56,28 @@ body {
 .orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.18;
+    filter: blur(120px);
+    opacity: 0.08;
     animation: orb-float 12s ease-in-out infinite;
 }
 
 .orb-1 {
     width: 520px; height: 520px;
-    background: radial-gradient(circle, #7c3aed, transparent 70%);
+    background: radial-gradient(circle, #8b5cf6, transparent 70%);
     top: -180px; left: -120px;
     animation-delay: 0s;
 }
 
 .orb-2 {
     width: 400px; height: 400px;
-    background: radial-gradient(circle, #0891b2, transparent 70%);
+    background: radial-gradient(circle, #06b6d4, transparent 70%);
     top: 40%; right: -100px;
     animation-delay: -4s;
 }
 
 .orb-3 {
     width: 350px; height: 350px;
-    background: radial-gradient(circle, #4f46e5, transparent 70%);
+    background: radial-gradient(circle, #6366f1, transparent 70%);
     bottom: -100px; left: 30%;
     animation-delay: -8s;
 }
@@ -105,7 +105,7 @@ main.container { padding-top: 36px; }
     z-index: 1;
     padding: 32px 0 28px;
     border-bottom: 1px solid var(--border);
-    background: linear-gradient(180deg, rgba(139,92,246,0.08) 0%, transparent 100%);
+    background: linear-gradient(180deg, rgba(139,92,246,0.04) 0%, transparent 100%);
     margin-bottom: 0;
 }
 
@@ -122,13 +122,13 @@ main.container { padding-top: 36px; }
     display: flex; align-items: center; justify-content: center;
     font-size: 26px;
     flex-shrink: 0;
-    box-shadow: 0 0 24px rgba(139,92,246,0.5);
+    box-shadow: 0 0 24px rgba(139,92,246,0.2);
 }
 
 .header h1 {
     font-size: clamp(1.4rem, 3vw, 2rem);
     font-weight: 700;
-    background: linear-gradient(135deg, #f1f5f9 30%, var(--purple));
+    background: linear-gradient(135deg, #0f172a 30%, var(--purple));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -154,8 +154,8 @@ main.container { padding-top: 36px; }
     font-family: var(--mono);
     padding: 4px 10px;
     border-radius: 99px;
-    background: rgba(139,92,246,0.15);
-    border: 1px solid rgba(139,92,246,0.3);
+    background: rgba(139,92,246,0.08);
+    border: 1px solid rgba(139,92,246,0.2);
     color: var(--purple);
     white-space: nowrap;
 }
@@ -189,27 +189,26 @@ main.container { padding-top: 36px; }
     transition: all 0.25s ease;
 }
 
-.tab:hover { background: rgba(255,255,255,0.05); color: var(--txt); }
+.tab:hover { background: rgba(0,0,0,0.03); color: var(--txt); }
 
 .tab.active {
-    background: linear-gradient(135deg, var(--purple-dim), rgba(8,145,178,0.6));
-    color: #fff;
-    box-shadow: 0 2px 16px rgba(139,92,246,0.4);
+    background: #fff;
+    color: var(--purple);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .tab-icon { font-size: 1rem; }
 
 /* ────────────────────────── CARD ──────────────────────────────────── */
 .card {
-    background: var(--surface);
+    background: #fff;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 24px;
-    backdrop-filter: blur(12px);
     transition: border-color 0.3s;
 }
 
-.card:hover { border-color: rgba(255,255,255,0.14); }
+.card:hover { border-color: rgba(0,0,0,0.15); }
 
 .card-hdr {
     display: flex;
@@ -236,7 +235,7 @@ main.container { padding-top: 36px; }
 .form-group label {
     display: block;
     font-size: 0.8rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--txt2);
     margin-bottom: 6px;
     letter-spacing: 0.04em;
@@ -246,7 +245,7 @@ main.container { padding-top: 36px; }
 .form-group input {
     width: 100%;
     padding: 10px 14px;
-    background: rgba(255,255,255,0.06);
+    background: #fcfcfc;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     color: var(--txt);
@@ -258,7 +257,7 @@ main.container { padding-top: 36px; }
 
 .form-group input:focus {
     border-color: var(--purple);
-    box-shadow: 0 0 0 3px rgba(139,92,246,0.15);
+    box-shadow: 0 0 0 3px rgba(139,92,246,0.1);
 }
 
 /* ────────────────────────── BUTTONS ───────────────────────────────── */
@@ -269,7 +268,7 @@ main.container { padding-top: 36px; }
     gap: 8px;
     width: 100%;
     padding: 13px 24px;
-    background: linear-gradient(135deg, var(--purple), #0891b2);
+    background: var(--purple);
     border: none;
     border-radius: var(--radius-sm);
     color: #fff;
@@ -277,27 +276,25 @@ main.container { padding-top: 36px; }
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
-    box-shadow: 0 4px 20px rgba(139,92,246,0.35);
+    transition: opacity 0.2s, transform 0.15s;
 }
 
 .btn-primary:hover:not(:disabled) {
     opacity: 0.9;
     transform: translateY(-1px);
-    box-shadow: 0 6px 28px rgba(139,92,246,0.5);
 }
 
 .btn-primary:active:not(:disabled) { transform: translateY(0); }
 
 .btn-primary:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: not-allowed;
     transform: none;
 }
 
 .btn-secondary {
     padding: 10px 18px;
-    background: rgba(255,255,255,0.06);
+    background: #f1f5f9;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     color: var(--txt2);
@@ -308,7 +305,7 @@ main.container { padding-top: 36px; }
     transition: all 0.2s;
 }
 
-.btn-secondary:hover { background: rgba(255,255,255,0.1); color: var(--txt); border-color: rgba(255,255,255,0.16); }
+.btn-secondary:hover { background: #e2e8f0; color: var(--txt); }
 
 .btn-row {
     display: flex;
@@ -334,7 +331,7 @@ main.container { padding-top: 36px; }
     margin-left: auto;
 }
 
-.btn-ghost:hover { background: rgba(255,255,255,0.08); color: var(--txt); }
+.btn-ghost:hover { background: rgba(0,0,0,0.03); color: var(--txt); }
 
 /* ────────────────────────── PROGRESS BAR ──────────────────────────── */
 .progress-container {
@@ -355,7 +352,7 @@ main.container { padding-top: 36px; }
 
 .progress-bar {
     height: 8px;
-    background: rgba(255,255,255,0.08);
+    background: #e2e8f0;
     border-radius: 99px;
     overflow: hidden;
 }
@@ -363,7 +360,7 @@ main.container { padding-top: 36px; }
 .progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--purple), var(--cyan));
+    background: var(--purple);
     border-radius: 99px;
     transition: width 0.4s ease;
     position: relative;
@@ -374,7 +371,7 @@ main.container { padding-top: 36px; }
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
     animation: shimmer 1.5s infinite;
 }
 
@@ -412,7 +409,7 @@ main.container { padding-top: 36px; }
 .ex-code {
     font-family: var(--mono);
     font-size: 0.8rem;
-    background: rgba(255,255,255,0.06);
+    background: #f1f5f9;
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 3px 10px;
@@ -423,7 +420,7 @@ textarea {
     width: 100%;
     min-height: 130px;
     padding: 12px 14px;
-    background: rgba(255,255,255,0.04);
+    background: #fcfcfc;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     color: var(--txt);
@@ -432,22 +429,21 @@ textarea {
     line-height: 1.7;
     resize: vertical;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s;
 }
 
 textarea:focus {
     border-color: var(--purple);
-    box-shadow: 0 0 0 3px rgba(139,92,246,0.12);
 }
 
 textarea::placeholder { color: var(--txt3); }
 
 .error-box {
-    background: rgba(239,68,68,0.12);
-    border: 1px solid rgba(239,68,68,0.3);
+    background: #fef2f2;
+    border: 1px solid #fecaca;
     border-radius: var(--radius-sm);
     padding: 12px 16px;
-    color: #fca5a5;
+    color: #991b1b;
     font-size: 0.88rem;
     margin-top: 12px;
     font-family: var(--mono);
@@ -460,8 +456,8 @@ textarea::placeholder { color: var(--txt3); }
     gap: 6px;
     margin-bottom: 24px;
     padding: 14px 18px;
-    background: rgba(139,92,246,0.08);
-    border: 1px solid rgba(139,92,246,0.2);
+    background: #f8fafc;
+    border: 1px solid var(--border);
     border-radius: var(--radius);
     animation: fade-in 0.4s ease;
 }
@@ -471,7 +467,7 @@ textarea::placeholder { color: var(--txt3); }
     flex-direction: column;
     gap: 2px;
     padding: 6px 14px;
-    border-right: 1px solid rgba(255,255,255,0.08);
+    border-right: 1px solid var(--border);
 }
 
 .meta-item:last-child { border-right: none; }
@@ -506,7 +502,7 @@ textarea::placeholder { color: var(--txt3); }
 }
 
 .sbox-corner {
-    background: rgba(255,255,255,0.04);
+    background: #f1f5f9;
     color: var(--txt3);
     font-size: 0.65rem;
     padding: 6px 8px;
@@ -519,7 +515,7 @@ textarea::placeholder { color: var(--txt3); }
     text-align: center;
     font-weight: 600;
     color: var(--txt2);
-    background: rgba(255,255,255,0.03);
+    background: #f8fafc;
 }
 
 .sbox-col-hdr {
@@ -534,15 +530,15 @@ textarea::placeholder { color: var(--txt3); }
     padding: 5px 7px;
     text-align: center;
     color: var(--cyan);
-    border: 1px solid rgba(255,255,255,0.04);
+    border: 1px solid #f1f5f9;
     cursor: default;
     transition: background 0.15s;
     letter-spacing: 0.02em;
 }
 
 .sbox-cell:hover {
-    background: rgba(139,92,246,0.25);
-    color: #fff;
+    background: rgba(139,92,246,0.1);
+    color: var(--purple);
     z-index: 1;
     position: relative;
 }
@@ -569,9 +565,9 @@ textarea::placeholder { color: var(--txt3); }
 
 .check-card:hover { transform: translateY(-2px); }
 
-.check-card.ok   { background: rgba(34,197,94,0.08);  border-color: rgba(34,197,94,0.25); }
-.check-card.warn { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.25); }
-.check-card.bad  { background: rgba(239,68,68,0.08);  border-color: rgba(239,68,68,0.25); }
+.check-card.ok   { background: #f0fdf4; border-color: #bbf7d0; }
+.check-card.warn { background: #fffbeb; border-color: #fde68a; }
+.check-card.bad  { background: #fef2f2; border-color: #fecaca; }
 
 .check-icon {
     width: 34px; height: 34px;
@@ -582,9 +578,9 @@ textarea::placeholder { color: var(--txt3); }
     flex-shrink: 0;
 }
 
-.ok   .check-icon { background: rgba(34,197,94,0.2);  color: var(--green); }
-.warn .check-icon { background: rgba(245,158,11,0.2); color: var(--amber); }
-.bad  .check-icon { background: rgba(239,68,68,0.2);  color: var(--red); }
+.ok   .check-icon { background: #dcfce7; color: var(--green); }
+.warn .check-icon { background: #fef3c7; color: var(--amber); }
+.bad  .check-icon { background: #fee2e2; color: var(--red); }
 
 .check-label { font-size: 0.78rem; color: var(--txt2); margin-bottom: 2px; }
 .check-value { font-size: 0.92rem; font-weight: 600; }
@@ -620,17 +616,16 @@ textarea::placeholder { color: var(--txt3); }
 @media (max-width: 700px) { .param-grid { grid-template-columns: 1fr; } }
 
 .param-card {
-    background: var(--surface);
+    background: #fff;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
-    transition: border-color 0.25s, transform 0.2s, box-shadow 0.2s;
+    transition: border-color 0.25s, transform 0.2s;
 }
 
 .param-card:hover {
     border-color: var(--border-hi);
     transform: translateY(-2px);
-    box-shadow: 0 8px 32px rgba(139,92,246,0.12);
 }
 
 .param-hdr {
@@ -638,7 +633,7 @@ textarea::placeholder { color: var(--txt3); }
     align-items: center;
     gap: 10px;
     padding: 14px 18px;
-    background: rgba(255,255,255,0.03);
+    background: #f8fafc;
     border-bottom: 1px solid var(--border);
 }
 
@@ -654,9 +649,9 @@ textarea::placeholder { color: var(--txt3); }
     white-space: nowrap;
 }
 
-.badge-good { background: rgba(34,197,94,0.15);  color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
-.badge-warn { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
-.badge-bad  { background: rgba(239,68,68,0.15);  color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.badge-good { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.badge-warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.badge-bad  { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
 
 .param-body { padding: 14px 18px; }
 
@@ -665,7 +660,7 @@ textarea::placeholder { color: var(--txt3); }
     justify-content: space-between;
     align-items: center;
     padding: 6px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.04);
+    border-bottom: 1px solid #f1f5f9;
     font-size: 0.84rem;
 }
 
@@ -688,7 +683,7 @@ textarea::placeholder { color: var(--txt3); }
 @media (max-width: 600px)  { .matrix-grid { grid-template-columns: 1fr; } }
 
 .matrix-card {
-    background: var(--surface);
+    background: #fff;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 18px;
@@ -696,7 +691,7 @@ textarea::placeholder { color: var(--txt3); }
     transition: border-color 0.25s;
 }
 
-.matrix-card:hover { border-color: rgba(255,255,255,0.14); }
+.matrix-card:hover { border-color: rgba(0,0,0,0.15); }
 
 .matrix-title {
     font-size: 0.88rem;
@@ -736,7 +731,7 @@ textarea::placeholder { color: var(--txt3); }
     font-weight: 500;
     color: var(--txt3);
     text-align: center;
-    background: rgba(255,255,255,0.03);
+    background: #f8fafc;
 }
 
 .hmap thead th:first-child { width: 28px; }
@@ -744,17 +739,17 @@ textarea::placeholder { color: var(--txt3); }
 .hcell {
     padding: 5px 4px;
     text-align: center;
-    border: 1px solid rgba(255,255,255,0.05);
+    border: 1px solid #f1f5f9;
     cursor: default;
-    transition: filter 0.15s, transform 0.1s;
+    transition: filter 0.15s;
     font-size: 0.7rem;
-    color: #e2e8f0;
+    color: #475569;
 }
 
-.hcell:hover { filter: brightness(1.4); transform: scale(1.1); z-index: 2; position: relative; }
+.hcell:hover { filter: brightness(0.9); }
 
 .hcell-diag {
-    background: rgba(255,255,255,0.03) !important;
+    background: #f1f5f9 !important;
     color: var(--txt3) !important;
     font-size: 0.9rem;
 }
@@ -763,8 +758,8 @@ textarea::placeholder { color: var(--txt3); }
 .spinner {
     display: inline-block;
     width: 14px; height: 14px;
-    border: 2px solid rgba(255,255,255,0.3);
-    border-top-color: #fff;
+    border: 2px solid rgba(0,0,0,0.1);
+    border-top-color: var(--purple);
     border-radius: 50%;
     animation: spin 0.7s linear infinite;
     vertical-align: middle;
@@ -800,7 +795,7 @@ textarea::placeholder { color: var(--txt3); }
 /* ────────────────────────── CIPHER MODE SELECTOR ─────────────────── */
 .cipher-selector-wrap {
     position: relative; z-index: 2;
-    background: linear-gradient(180deg, rgba(139,92,246,0.06), transparent);
+    background: linear-gradient(180deg, rgba(139,92,246,0.03), transparent);
     border-bottom: 1px solid var(--border);
     padding: 20px 0 24px;
     margin-bottom: 0;
@@ -819,7 +814,7 @@ textarea::placeholder { color: var(--txt3); }
     align-items: center;
     gap: 12px;
     padding: 14px 18px;
-    background: var(--surface);
+    background: #fff;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     color: var(--txt2);
@@ -827,32 +822,17 @@ textarea::placeholder { color: var(--txt3); }
     text-align: left;
     font-family: var(--sans);
     transition: all 0.25s ease;
-    position: relative;
-    overflow: hidden;
 }
-
-.cipher-btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, var(--purple), var(--cyan));
-    opacity: 0;
-    transition: opacity 0.25s;
-}
-
-.cipher-btn:hover::before    { opacity: 0.06; }
-.cipher-btn.active::before   { opacity: 0.14; }
 
 .cipher-btn:hover {
-    border-color: rgba(139,92,246,0.3);
+    border-color: var(--purple);
     color: var(--txt);
 }
 
 .cipher-btn.active {
     border-color: var(--purple);
     color: var(--txt);
-    box-shadow: 0 0 0 1px rgba(139,92,246,0.2),
-                0 4px 20px rgba(139,92,246,0.15);
+    background: #f8fafc;
 }
 
 .cipher-icon {
@@ -864,13 +844,12 @@ textarea::placeholder { color: var(--txt3); }
     justify-content: center;
     flex-shrink: 0;
     border-radius: 10px;
-    background: rgba(139,92,246,0.1);
-    position: relative;
-    transition: background 0.25s;
+    background: #f1f5f9;
+    color: var(--txt3);
 }
 
 .cipher-btn.active .cipher-icon {
-    background: rgba(139,92,246,0.25);
+    background: rgba(139,92,246,0.1);
     color: var(--purple);
 }
 
@@ -878,13 +857,11 @@ textarea::placeholder { color: var(--txt3); }
     display: flex;
     flex-direction: column;
     gap: 2px;
-    position: relative;
 }
 
 .cipher-name {
     font-size: 0.88rem;
     font-weight: 600;
-    transition: color 0.2s;
 }
 
 .cipher-desc {
@@ -906,8 +883,8 @@ textarea::placeholder { color: var(--txt3); }
     align-items: center;
     gap: 20px;
     padding: 12px 16px;
-    background: rgba(6,182,212,0.06);
-    border: 1px solid rgba(6,182,212,0.2);
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
     border-radius: var(--radius-sm);
     margin-bottom: 14px;
 }
